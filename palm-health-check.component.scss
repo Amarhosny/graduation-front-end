@@ -1,0 +1,308 @@
+// ══════════════════════════════════════════════════════════════════════════════
+// Smart Health Check — PalmCare Dashboard
+// Earthy palette · Angular Material overrides · Tailwind-compatible layout
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── Design tokens ─────────────────────────────────────────────────────────────
+$green-900: #1a4731;   // sidebar bg, darkest action
+$green-700: #2d6a4f;   // primary buttons, step icon active
+$green-500: #52b788;   // accent / done states / badges
+$green-50:  #f0f7f3;   // page background
+
+$text-dark:   #1a3d2b;
+$text-mid:    #4b5563;
+$text-light:  #6b7280;
+
+$border:      #e5e7eb;
+$surface:     #ffffff;
+$sidebar-w:   240px;
+
+// ── Root layout ───────────────────────────────────────────────────────────────
+.palm-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: $green-50;
+  font-family: 'Roboto', sans-serif;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════════════════════════════════════════════════
+.sidebar {
+  width: $sidebar-w;
+  background: $green-900;
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+
+  // Brand block
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .logo-icon { font-size: 2rem; line-height: 1; }
+
+    .logo-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 2px;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin: 0;
+    }
+  }
+
+  // Navigation
+  .sidebar-nav {
+    flex: 1;
+    padding: 12px 0;
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, color 0.15s;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.6);
+
+      mat-icon { font-size: 18px; height: 18px; width: 18px; }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      &.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-weight: 500;
+        border-left-color: $green-500;
+      }
+    }
+  }
+
+  // Version footer
+  .sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MAIN CONTENT
+// ══════════════════════════════════════════════════════════════════════════════
+.main-content {
+  flex: 1;
+  padding: 32px 36px;
+  overflow-y: auto;
+  max-width: 900px;   // keeps the card readable on large screens
+}
+
+// ── Page header ───────────────────────────────────────────────────────────────
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: $text-light;
+    margin: 0;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    mat-icon { font-size: 14px; height: 14px; width: 14px; }
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STEPPER CARD
+// ══════════════════════════════════════════════════════════════════════════════
+.stepper-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04) !important;
+  overflow: hidden;
+
+  mat-card-content { padding: 0 !important; }
+}
+
+// ── Step form container ───────────────────────────────────────────────────────
+.step-form { padding: 24px 28px; }
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid $border;
+
+  mat-icon { color: $green-700; font-size: 22px; height: 22px; width: 22px; }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin: 0;
+  }
+}
+
+// ── Fields grid ───────────────────────────────────────────────────────────────
+.fields-grid {
+  display: grid;
+  gap: 4px 20px;
+
+  &.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  mat-form-field { width: 100%; }
+}
+
+// ── Step navigation ───────────────────────────────────────────────────────────
+.step-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid $border;
+
+  &.end     { justify-content: flex-end; }
+  &.between { justify-content: space-between; }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SUCCESS STATE
+// ══════════════════════════════════════════════════════════════════════════════
+.success-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04) !important;
+
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 56px 40px !important;
+  }
+
+  .success-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    color: $green-500;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $text-mid;
+    line-height: 1.6;
+    margin: 0 0 24px;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// ANGULAR MATERIAL THEME OVERRIDES  (::ng-deep for view encapsulation)
+// ══════════════════════════════════════════════════════════════════════════════
+::ng-deep {
+
+  // Stepper header bar
+  .mat-horizontal-stepper-header-container {
+    background: #f8faf9;
+    border-bottom: 1px solid $border;
+    padding: 0 28px;
+  }
+
+  // Step icon colours
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: $green-700 !important;
+    color: #fff !important;
+  }
+
+  .mat-step-header:hover:not([aria-disabled]) {
+    background-color: rgba($green-700, 0.04) !important;
+  }
+
+  // Primary button
+  .mat-raised-button[color='primary'] {
+    background-color: $green-700 !important;
+    color: #fff !important;
+
+    &:hover:not(:disabled) { background-color: $green-900 !important; }
+    &:disabled { background-color: #9ca3af !important; }
+  }
+
+  // Stroked (back) button
+  .mat-stroked-button {
+    border-color: $border !important;
+    color: $text-mid !important;
+
+    &:hover { background-color: #f3f4f6 !important; }
+  }
+
+  // Outline form fields — focus ring in green
+  .mat-form-field-appearance-outline {
+    .mat-form-field-outline-thick { color: $green-700 !important; }
+
+    &.mat-focused .mat-form-field-label { color: $green-700 !important; }
+  }
+
+  // Error messages
+  .mat-error { font-size: 11px; }
+
+  // Mat-hint
+  .mat-hint { font-size: 11px; color: $text-light; }
+}
+
+// ── Responsive adjustments ────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .sidebar { display: none; }          // collapse sidebar on mobile
+  .main-content { padding: 20px 16px; }
+  .fields-grid.cols-2,
+  .fields-grid.cols-3 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,168 @@
+<!-- ════════════════════════════════════════════════════════════════
+     History Page — Analysis Records
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+
+  <!-- ── Page header ─────────────────────────────────────────────────────── -->
+  <header class="page-header">
+    <div>
+      <h1>{{ 'history.title' | translate }}</h1>
+      <p>{{ 'history.subtitle' | translate }}</p>
+    </div>
+    <span class="badge badge-green">
+      <mat-icon>storage</mat-icon>
+      {{ filtered.length }} {{ 'badge.records' | translate }}
+    </span>
+  </header>
+
+  <!-- ── Filter bar ───────────────────────────────────────────────────────── -->
+  <div class="filter-bar">
+
+    <!-- Search -->
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>{{ 'history.search.placeholder' | translate }}</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchCtrl">
+      <button
+        *ngIf="searchCtrl.value"
+        matSuffix
+        mat-icon-button
+        (click)="searchCtrl.setValue('')"
+        aria-label="Clear search"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <!-- Urgency filter -->
+    <mat-form-field appearance="outline" class="urgency-filter">
+      <mat-label>{{ 'history.filter.all' | translate }}</mat-label>
+      <mat-select [formControl]="urgencyCtrl">
+        <mat-option value="">{{ 'history.filter.all' | translate }}</mat-option>
+        <mat-option *ngFor="let u of urgencyOptions" [value]="u">
+          Level {{ u }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <!-- ── Table ────────────────────────────────────────────────────────────── -->
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-scroll">
+        <table mat-table [dataSource]="filtered" class="palm-table">
+
+          <!-- Date -->
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="sort-btn" (click)="sortBy('date')">
+                {{ 'history.col.date' | translate }}
+                <mat-icon>{{ sortIcon('date') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let r">{{ r.date }}</td>
+          </ng-container>
+
+          <!-- Age -->
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="sort-btn" (click)="sortBy('age')">
+                {{ 'history.col.age' | translate }}
+                <mat-icon>{{ sortIcon('age') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let r">{{ r.age }} yr</td>
+          </ng-container>
+
+          <!-- Leaf Color -->
+          <ng-container matColumnDef="leafColor">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ 'history.col.leafColor' | translate }}
+            </th>
+            <td mat-cell *matCellDef="let r">
+              <span class="chip" [ngClass]="colorClass(r)">
+                {{ ('color.' + r.leafColor) | translate }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Health Ratio -->
+          <ng-container matColumnDef="healthRatio">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="sort-btn" (click)="sortBy('healthRatio')">
+                {{ 'history.col.healthRatio' | translate }}
+                <mat-icon>{{ sortIcon('healthRatio') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let r">
+              <div class="ratio-cell">
+                <span>{{ r.healthRatio.toFixed(1) }}%</span>
+                <div class="ratio-bar">
+                  <div
+                    class="ratio-fill"
+                    [style.width.%]="r.healthRatio"
+                    [class.fill-green]="r.healthRatio >= 70"
+                    [class.fill-yellow]="r.healthRatio >= 40 && r.healthRatio < 70"
+                    [class.fill-red]="r.healthRatio < 40"
+                  ></div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Urgency -->
+          <ng-container matColumnDef="urgency">
+            <th mat-header-cell *matHeaderCellDef>
+              <button class="sort-btn" (click)="sortBy('urgency')">
+                {{ 'history.col.urgency' | translate }}
+                <mat-icon>{{ sortIcon('urgency') }}</mat-icon>
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let r">
+              <span class="chip" [ngClass]="urgencyClass(r)">
+                {{ r.urgency }}/5
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Status -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ 'history.col.status' | translate }}
+            </th>
+            <td mat-cell *matCellDef="let r">
+              <span class="chip" [ngClass]="statusClass(r)">
+                {{ ('status.' + r.status) | translate }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Actions -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let r">
+              <button mat-icon-button class="action-btn" aria-label="View details">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Header & row declarations -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let r; columns: displayedColumns;"></tr>
+
+          <!-- Empty state -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell empty-cell" [attr.colspan]="displayedColumns.length">
+              <mat-icon>search_off</mat-icon>
+              <p>{{ 'history.empty' | translate }}</p>
+            </td>
+          </tr>
+
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

@@ -1,0 +1,124 @@
+// ══════════════════════════════════════════════════════════════════════════════
+// App Shell — sidebar layout & shared design tokens
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── Design tokens (single source of truth for all child components) ───────────
+:root {
+  --palm-green-900: #1a4731;
+  --palm-green-700: #2d6a4f;
+  --palm-green-500: #52b788;
+  --palm-green-50:  #f0f7f3;
+  --palm-sidebar-w: 220px;
+  --palm-radius:    10px;
+}
+
+// ── Host shell ────────────────────────────────────────────────────────────────
+.palm-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--palm-green-50);
+  font-family: 'Roboto', sans-serif;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════════════════════════════════════════════════
+.sidebar {
+  width: var(--palm-sidebar-w);
+  background: var(--palm-green-900);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  // ── Logo block ──────────────────────────────────────────────────────────────
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 22px 18px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .logo-emoji { font-size: 26px; line-height: 1; }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 2px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.38);
+      margin: 0;
+    }
+  }
+
+  // ── Nav links ───────────────────────────────────────────────────────────────
+  .sidebar-nav {
+    flex: 1;
+    padding: 10px 0;
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.58);
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, color 0.15s;
+      text-decoration: none;
+
+      mat-icon { font-size: 18px; height: 18px; width: 18px; }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      &.active {
+        background: rgba(255, 255, 255, 0.11);
+        color: #fff;
+        font-weight: 500;
+        border-left-color: var(--palm-green-500);
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 13px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+// ── RTL sidebar mirroring ─────────────────────────────────────────────────────
+[dir='rtl'] {
+  .sidebar .sidebar-nav .nav-link {
+    border-left: none;
+    border-right: 3px solid transparent;
+
+    &.active {
+      border-left-color: transparent;
+      border-right-color: var(--palm-green-500);
+    }
+  }
+}
+
+// ── Main content area ─────────────────────────────────────────────────────────
+.main-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+}

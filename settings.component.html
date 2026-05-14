@@ -1,0 +1,169 @@
+<!-- ════════════════════════════════════════════════════════════════
+     Settings Page
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+
+  <!-- ── Page header ─────────────────────────────────────────────────────── -->
+  <header class="page-header">
+    <div>
+      <h1>{{ 'settings.title' | translate }}</h1>
+      <p>{{ 'settings.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION: Language & Region
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <mat-card class="settings-card">
+    <mat-card-content>
+      <div class="section-header">
+        <mat-icon class="section-icon">language</mat-icon>
+        <div>
+          <h2>{{ 'settings.lang.section' | translate }}</h2>
+          <p>{{ 'settings.lang.desc' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="lang-toggle">
+        <button
+          class="lang-btn"
+          [class.active]="currentLang === 'en'"
+          (click)="setLang('en')"
+          aria-pressed="{{ currentLang === 'en' }}"
+        >
+          <mat-icon>flag</mat-icon>
+          {{ 'settings.lang.en' | translate }}
+        </button>
+        <button
+          class="lang-btn"
+          [class.active]="currentLang === 'ar'"
+          (click)="setLang('ar')"
+          aria-pressed="{{ currentLang === 'ar' }}"
+        >
+          <mat-icon>flag</mat-icon>
+          {{ 'settings.lang.ar' | translate }}
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION: Appearance / Theme
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <mat-card class="settings-card">
+    <mat-card-content>
+      <div class="section-header">
+        <mat-icon class="section-icon">palette</mat-icon>
+        <div>
+          <h2>{{ 'settings.appearance.section' | translate }}</h2>
+          <p>{{ 'settings.appearance.theme' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="theme-row">
+
+        <button
+          class="theme-btn"
+          [class.active]="currentTheme === 'light'"
+          (click)="setTheme('light')"
+        >
+          <mat-icon>light_mode</mat-icon>
+          <span>{{ 'settings.appearance.light' | translate }}</span>
+        </button>
+
+        <button
+          class="theme-btn"
+          [class.active]="currentTheme === 'dark'"
+          (click)="setTheme('dark')"
+        >
+          <mat-icon>dark_mode</mat-icon>
+          <span>{{ 'settings.appearance.dark' | translate }}</span>
+        </button>
+
+        <button
+          class="theme-btn"
+          [class.active]="currentTheme === 'system'"
+          (click)="setTheme('system')"
+        >
+          <mat-icon>computer</mat-icon>
+          <span>{{ 'settings.appearance.system' | translate }}</span>
+        </button>
+
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION: Notifications
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <mat-card class="settings-card">
+    <mat-card-content>
+      <div class="section-header">
+        <mat-icon class="section-icon">notifications</mat-icon>
+        <div>
+          <h2>{{ 'settings.notif.section' | translate }}</h2>
+          <p>{{ 'settings.notif.desc' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="toggle-list">
+        <div class="toggle-row" *ngFor="let n of notifications">
+          <span class="toggle-label">{{ n.key | translate }}</span>
+          <mat-slide-toggle
+            [checked]="n.on"
+            (change)="toggleNotif(n)"
+            color="primary"
+            [attr.aria-label]="n.key | translate"
+          ></mat-slide-toggle>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SECTION: Data & Export
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <mat-card class="settings-card">
+    <mat-card-content>
+      <div class="section-header">
+        <mat-icon class="section-icon">download</mat-icon>
+        <div>
+          <h2>{{ 'settings.export.section' | translate }}</h2>
+          <p>{{ 'settings.export.desc' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="export-row">
+        <button
+          mat-stroked-button
+          class="export-btn"
+          (click)="exportData('csv')"
+          [disabled]="!!exportStatus"
+        >
+          <mat-icon>table_chart</mat-icon>
+          {{ 'settings.export.csv' | translate }}
+        </button>
+
+        <button
+          mat-stroked-button
+          class="export-btn"
+          (click)="exportData('pdf')"
+          [disabled]="!!exportStatus"
+        >
+          <mat-icon>picture_as_pdf</mat-icon>
+          {{ 'settings.export.pdf' | translate }}
+        </button>
+      </div>
+
+      <p class="export-status" *ngIf="exportStatus">
+        <mat-progress-spinner
+          diameter="14"
+          mode="indeterminate"
+          color="primary">
+        </mat-progress-spinner>
+        {{ exportStatus }}
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+</div>

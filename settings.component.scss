@@ -1,0 +1,182 @@
+// ── Settings page ─────────────────────────────────────────────────────────────
+
+.page-wrap {
+  padding: 28px 32px;
+  background: var(--palm-green-50, #f0f7f3);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;      // Keeps settings readable on wide screens
+}
+
+.page-header {
+  h1 { font-size: 1.4rem; font-weight: 600; color: #1a3d2b; margin: 0 0 4px; }
+  p  { font-size: 0.85rem; color: #6b7280; margin: 0; }
+}
+
+// ── Section card ──────────────────────────────────────────────────────────────
+.settings-card {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+
+  mat-card-content { padding: 20px 22px !important; }
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  .section-icon {
+    font-size: 22px;
+    height: 22px;
+    width: 22px;
+    color: #2d6a4f;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a3d2b;
+    margin: 0 0 3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+// ── Language toggle ───────────────────────────────────────────────────────────
+.lang-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.lang-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  mat-icon { font-size: 16px; height: 16px; width: 16px; }
+
+  &:hover { border-color: #2d6a4f; color: #2d6a4f; background: #f0f7f3; }
+
+  &.active {
+    background: #1a4731;
+    color: #fff;
+    border-color: #1a4731;
+  }
+}
+
+// ── Theme toggle ──────────────────────────────────────────────────────────────
+.theme-row {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  mat-icon { font-size: 22px; height: 22px; width: 22px; }
+
+  &:hover { border-color: #2d6a4f; color: #2d6a4f; background: #f0f7f3; }
+
+  &.active {
+    border-color: #2d6a4f;
+    background: #f0f7f3;
+    color: #1a4731;
+    font-weight: 600;
+  }
+}
+
+// ── Notification toggles ──────────────────────────────────────────────────────
+.toggle-list { display: flex; flex-direction: column; }
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+}
+
+.toggle-label { font-size: 13px; color: #374151; }
+
+// Override Material slide toggle accent color to our green
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: rgba(45, 106, 79, 0.4) !important;
+}
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: #2d6a4f !important;
+}
+
+// ── Export buttons ────────────────────────────────────────────────────────────
+.export-row {
+  display: flex;
+  gap: 10px;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-color: #e5e7eb !important;
+  color: #374151 !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+
+  &:hover { background: #f0f7f3 !important; border-color: #2d6a4f !important; color: #1a4731 !important; }
+
+  mat-icon { font-size: 16px; height: 16px; width: 16px; }
+}
+
+.export-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  margin: 12px 0 0;
+
+  mat-progress-spinner { flex-shrink: 0; }
+}
+
+// ── RTL adjustments ───────────────────────────────────────────────────────────
+[dir='rtl'] {
+  .section-header { flex-direction: row-reverse; text-align: right; }
+  .toggle-row { flex-direction: row-reverse; }
+  .export-row, .lang-toggle, .theme-row { flex-direction: row-reverse; }
+}

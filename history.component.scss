@@ -1,0 +1,171 @@
+// ── History page ──────────────────────────────────────────────────────────────
+
+.page-wrap {
+  padding: 28px 32px;
+  background: var(--palm-green-50, #f0f7f3);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h1 { font-size: 1.4rem; font-weight: 600; color: #1a3d2b; margin: 0 0 4px; }
+  p  { font-size: 0.85rem; color: #6b7280; margin: 0; }
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  mat-icon { font-size: 14px; height: 14px; width: 14px; }
+  &-green { background: #dcfce7; color: #166534; }
+}
+
+// ── Filter bar ────────────────────────────────────────────────────────────────
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  .search-field { flex: 1; }
+
+  .urgency-filter { width: 160px; }
+
+  mat-form-field { margin-bottom: -1.25em; } // collapse Material's bottom gutter
+}
+
+// ── Table card ────────────────────────────────────────────────────────────────
+.table-card {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+  flex: 1;
+
+  mat-card-content { padding: 0 !important; }
+}
+
+.table-scroll { overflow-x: auto; }
+
+// ── Mat table overrides ───────────────────────────────────────────────────────
+.palm-table {
+  width: 100%;
+
+  th.mat-header-cell {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #f8faf9;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+  }
+
+  td.mat-cell {
+    font-size: 13px;
+    color: #1a3d2b;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    white-space: nowrap;
+  }
+
+  tr.mat-row:last-child td { border-bottom: none; }
+  tr.mat-row:hover td { background: #f8faf9; }
+}
+
+// ── Sort button ───────────────────────────────────────────────────────────────
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  mat-icon { font-size: 14px; height: 14px; width: 14px; }
+
+  &:hover { color: #1a4731; }
+}
+
+// ── Chips ─────────────────────────────────────────────────────────────────────
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &-green  { background: #dcfce7; color: #166534; }
+  &-yellow { background: #fef9c3; color: #854d0e; }
+  &-brown  { background: #fef3c7; color: #92400e; }
+  &-red    { background: #fee2e2; color: #991b1b; }
+}
+
+// ── Health ratio mini-bar ─────────────────────────────────────────────────────
+.ratio-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 90px;
+
+  span { font-size: 12px; color: #1a3d2b; }
+}
+
+.ratio-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+
+  .ratio-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+
+    &.fill-green  { background: #16a34a; }
+    &.fill-yellow { background: #ca8a04; }
+    &.fill-red    { background: #dc2626; }
+  }
+}
+
+// ── Action icon button ────────────────────────────────────────────────────────
+.action-btn {
+  color: #6b7280;
+  &:hover { color: #1a4731; }
+  mat-icon { font-size: 18px; }
+}
+
+// ── Empty state ───────────────────────────────────────────────────────────────
+.empty-cell {
+  text-align: center !important;
+  padding: 40px !important;
+  color: #9ca3af;
+
+  mat-icon { font-size: 32px; height: 32px; width: 32px; display: block; margin: 0 auto 8px; }
+  p { margin: 0; font-size: 14px; }
+}
+
+// ── RTL table alignment ───────────────────────────────────────────────────────
+[dir='rtl'] {
+  .palm-table {
+    th.mat-header-cell,
+    td.mat-cell { text-align: right; }
+  }
+  .sort-btn { flex-direction: row-reverse; }
+}

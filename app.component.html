@@ -1,0 +1,47 @@
+<!-- ════════════════════════════════════════════════════════════════
+     PalmCare — App Shell  (sidebar + router outlet)
+     [dir] is bound so Angular Material flips correctly for Arabic RTL
+     ════════════════════════════════════════════════════════════════ -->
+<div class="palm-shell" [attr.dir]="dir">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <span class="logo-emoji" aria-hidden="true">🌴</span>
+      <div>
+        <p class="logo-title">{{ 'brand' | translate }}</p>
+        <p class="logo-sub">{{ 'brand.sub' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a
+        *ngFor="let item of navItems"
+        class="nav-link"
+        [class.active]="isActive(item.route)"
+        (click)="navigate(item.route)"
+        [attr.aria-current]="isActive(item.route) ? 'page' : null"
+        role="link"
+        tabindex="0"
+        (keydown.enter)="navigate(item.route)"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        {{ item.labelKey | translate }}
+      </a>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <span>{{ 'brand' | translate }} · v2.4.0</span>
+    </div>
+  </aside>
+
+  <!-- ── Main area ─────────────────────────────────────────────────────────── -->
+  <main class="main-area">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

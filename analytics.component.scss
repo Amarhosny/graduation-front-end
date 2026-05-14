@@ -1,0 +1,140 @@
+// ── Analytics page layout ─────────────────────────────────────────────────────
+
+.page-wrap {
+  padding: 28px 32px;
+  background: var(--palm-green-50, #f0f7f3);
+  min-height: 100%;
+}
+
+// ── Page header ───────────────────────────────────────────────────────────────
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a3d2b;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  mat-icon { font-size: 14px; height: 14px; width: 14px; }
+
+  &-green {
+    background: #dcfce7;
+    color: #166534;
+  }
+}
+
+// ── KPI grid ──────────────────────────────────────────────────────────────────
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+
+  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 500px) { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+
+  mat-card-content { padding: 16px 18px !important; }
+
+  .kpi-label {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1a3d2b;
+    margin: 0 0 6px;
+    line-height: 1;
+  }
+
+  .kpi-trend {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    margin: 0;
+
+    mat-icon { font-size: 14px; height: 14px; width: 14px; }
+
+    &.up { color: #16a34a; }
+    &.dn { color: #dc2626; }
+  }
+}
+
+// ── Charts row ────────────────────────────────────────────────────────────────
+.charts-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+
+  @media (max-width: 860px) { grid-template-columns: 1fr; }
+}
+
+.chart-card {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+
+  mat-card-content { padding: 16px 18px !important; }
+
+  .chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a3d2b;
+    margin: 0 0 8px;
+  }
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-lbl {
+    font-size: 11px;
+    color: #6b7280;
+  }
+}
+
+.canvas-wrap {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}

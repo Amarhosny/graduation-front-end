@@ -1,0 +1,80 @@
+<!-- ════════════════════════════════════════════════════════════════
+     Analytics Page
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+
+  <!-- ── Page header ─────────────────────────────────────────────────────── -->
+  <header class="page-header">
+    <div>
+      <h1>{{ 'analytics.title' | translate }}</h1>
+      <p>{{ 'analytics.subtitle' | translate }}</p>
+    </div>
+    <span class="badge badge-green">
+      <mat-icon>eco</mat-icon>
+      {{ 'badge.live' | translate }}
+    </span>
+  </header>
+
+  <!-- ── KPI row ──────────────────────────────────────────────────────────── -->
+  <div class="kpi-grid">
+    <mat-card class="kpi-card" *ngFor="let k of kpis">
+      <mat-card-content>
+        <p class="kpi-label">{{ k.labelKey | translate }}</p>
+        <p class="kpi-value">{{ k.value }}</p>
+        <p class="kpi-trend" [class.up]="k.up" [class.dn]="!k.up">
+          <mat-icon>{{ k.up ? 'trending_up' : 'trending_down' }}</mat-icon>
+          {{ k.trendValue }}
+          <span *ngIf="k.trendKey">{{ k.trendKey | translate }}</span>
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- ── Charts row ───────────────────────────────────────────────────────── -->
+  <div class="charts-row">
+
+    <!-- Health Ratio Trend -->
+    <mat-card class="chart-card chart-card--wide">
+      <mat-card-content>
+        <p class="chart-title">{{ 'analytics.chart.healthTrend' | translate }}</p>
+        <div class="legend-row">
+          <span class="legend-dot" style="background:#2d6a4f"></span>
+          <span class="legend-lbl">{{ 'analytics.kpi.health' | translate }}</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas
+            #healthChart
+            role="img"
+            aria-label="Line chart showing monthly palm health ratio from December to May">
+            Monthly health ratio: Dec 62%, Jan 68%, Feb 71%, Mar 65%, Apr 74%, May 78%.
+          </canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Urgency Distribution -->
+    <mat-card class="chart-card">
+      <mat-card-content>
+        <p class="chart-title">{{ 'analytics.chart.urgencyDist' | translate }}</p>
+        <div class="legend-row">
+          <span class="legend-dot" style="background:#52b788"></span>
+          <span class="legend-lbl">L1–L2 (Low)</span>
+          <span class="legend-dot" style="background:#f59e0b; margin-left:10px"></span>
+          <span class="legend-lbl">L3–L4 (Med)</span>
+          <span class="legend-dot" style="background:#ef4444; margin-left:10px"></span>
+          <span class="legend-lbl">L5 (Crit)</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas
+            #urgencyChart
+            role="img"
+            aria-label="Bar chart showing urgency level distribution across 124 analyses">
+            L1: 32, L2: 41, L3: 28, L4: 15, L5: 8.
+          </canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div><!-- /charts-row -->
+
+</div>

@@ -1,0 +1,397 @@
+<!-- ════════════════════════════════════════════════════════════════
+     Smart Health Check — Palm Tree Lifecycle Monitoring Dashboard
+     ════════════════════════════════════════════════════════════════ -->
+
+<div class="palm-dashboard">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🌴</span>
+      <div>
+        <p class="logo-title">PalmCare</p>
+        <p class="logo-sub">Health Monitor</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-link active">
+        <mat-icon>monitor_heart</mat-icon>
+        Health Check
+      </a>
+      <a class="nav-link">
+        <mat-icon>insights</mat-icon>
+        Analytics
+      </a>
+      <a class="nav-link">
+        <mat-icon>history</mat-icon>
+        History
+      </a>
+      <a class="nav-link">
+        <mat-icon>settings</mat-icon>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>Graduation Project · v2.4.0</span>
+    </div>
+  </aside>
+
+  <!-- ── Main content ────────────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Page header -->
+    <header class="page-header">
+      <div>
+        <h1>Smart Health Check</h1>
+        <p>Palm Tree Lifecycle Monitoring System</p>
+      </div>
+      <span class="status-badge">
+        <mat-icon>eco</mat-icon> Active Session
+      </span>
+    </header>
+
+    <!-- ── Success state ─────────────────────────────────────────────────── -->
+    <mat-card *ngIf="isSubmitSuccess" class="success-card">
+      <mat-card-content>
+        <mat-icon class="success-icon">check_circle</mat-icon>
+        <h2>Analysis Submitted!</h2>
+        <p>The 15-feature payload has been passed to <code>analyzePalm()</code>.<br>
+           Open your browser console to review the full JSON object.</p>
+        <button mat-raised-button color="primary" (click)="resetForm()">
+          <mat-icon>refresh</mat-icon> Start New Analysis
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- ── Stepper card ──────────────────────────────────────────────────── -->
+    <mat-card *ngIf="!isSubmitSuccess" class="stepper-card">
+      <mat-card-content>
+
+        <mat-horizontal-stepper #stepper linear>
+
+          <!-- ───────────────────────────────────────────────────────────────
+               STEP 1 — Physical Growth
+          ─────────────────────────────────────────────────────────────────── -->
+          <mat-step [stepControl]="physicalForm" label="Physical Growth">
+            <form [formGroup]="physicalForm" class="step-form">
+
+              <div class="step-header">
+                <mat-icon>park</mat-icon>
+                <h2>Physical Growth Metrics</h2>
+              </div>
+
+              <div class="fields-grid cols-2">
+
+                <!-- Age -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Age (years)</mat-label>
+                  <input matInput type="number" formControlName="Age"
+                         min="0" placeholder="e.g. 5">
+                  <mat-error *ngIf="isInvalid(physicalForm, 'Age')">
+                    <span *ngIf="ctrl(physicalForm,'Age').hasError('required')">
+                      Age is required.
+                    </span>
+                    <span *ngIf="ctrl(physicalForm,'Age').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Height -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Height (m)</mat-label>
+                  <input matInput type="number" formControlName="Height"
+                         min="0" step="0.01" placeholder="e.g. 4.50">
+                  <mat-error *ngIf="isInvalid(physicalForm, 'Height')">
+                    <span *ngIf="ctrl(physicalForm,'Height').hasError('required')">
+                      Height is required.
+                    </span>
+                    <span *ngIf="ctrl(physicalForm,'Height').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Trunk_Diam -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Trunk Diameter (cm)</mat-label>
+                  <input matInput type="number" formControlName="Trunk_Diam"
+                         min="0" step="0.01" placeholder="e.g. 30.00">
+                  <mat-error *ngIf="isInvalid(physicalForm, 'Trunk_Diam')">
+                    <span *ngIf="ctrl(physicalForm,'Trunk_Diam').hasError('required')">
+                      Trunk diameter is required.
+                    </span>
+                    <span *ngIf="ctrl(physicalForm,'Trunk_Diam').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- PhenologicalStage -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Phenological Stage</mat-label>
+                  <input matInput type="number" formControlName="PhenologicalStage"
+                         min="0" placeholder="e.g. 3">
+                  <mat-error *ngIf="isInvalid(physicalForm, 'PhenologicalStage')">
+                    <span *ngIf="ctrl(physicalForm,'PhenologicalStage').hasError('required')">
+                      Phenological stage is required.
+                    </span>
+                    <span *ngIf="ctrl(physicalForm,'PhenologicalStage').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+              </div><!-- /fields-grid -->
+
+              <div class="step-actions end">
+                <button mat-raised-button color="primary" (click)="tryNext(physicalForm)">
+                  Next <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                </button>
+              </div>
+
+            </form>
+          </mat-step>
+
+
+          <!-- ───────────────────────────────────────────────────────────────
+               STEP 2 — Environmental Factors
+          ─────────────────────────────────────────────────────────────────── -->
+          <mat-step [stepControl]="environmentForm" label="Environmental Factors">
+            <form [formGroup]="environmentForm" class="step-form">
+
+              <div class="step-header">
+                <mat-icon>water_drop</mat-icon>
+                <h2>Environmental Factors</h2>
+              </div>
+
+              <div class="fields-grid cols-3">
+
+                <!-- Moisture -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Moisture (%)</mat-label>
+                  <input matInput type="number" formControlName="Moisture"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'Moisture')">
+                    <span *ngIf="ctrl(environmentForm,'Moisture').hasError('required')">
+                      Moisture is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'Moisture').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Salinity -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Salinity (dS/m)</mat-label>
+                  <input matInput type="number" formControlName="Salinity"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'Salinity')">
+                    <span *ngIf="ctrl(environmentForm,'Salinity').hasError('required')">
+                      Salinity is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'Salinity').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- pH — range 0–14 -->
+                <mat-form-field appearance="outline">
+                  <mat-label>pH Level (0–14)</mat-label>
+                  <input matInput type="number" formControlName="pH"
+                         min="0" max="14" step="0.1" placeholder="7.0">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'pH')">
+                    <span *ngIf="ctrl(environmentForm,'pH').hasError('required')">
+                      pH is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'pH').hasError('min')">
+                      pH cannot be negative.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'pH').hasError('max')">
+                      pH cannot exceed 14.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- IrrigationVolLH -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Irrigation Volume (L/h)</mat-label>
+                  <input matInput type="number" formControlName="IrrigationVolLH"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'IrrigationVolLH')">
+                    <span *ngIf="ctrl(environmentForm,'IrrigationVolLH').hasError('required')">
+                      Irrigation volume is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'IrrigationVolLH').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Irrigation_Uniformity -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Irrigation Uniformity (%)</mat-label>
+                  <input matInput type="number" formControlName="Irrigation_Uniformity"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'Irrigation_Uniformity')">
+                    <span *ngIf="ctrl(environmentForm,'Irrigation_Uniformity').hasError('required')">
+                      Uniformity is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'Irrigation_Uniformity').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Root_Zone_Variance -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Root Zone Variance</mat-label>
+                  <input matInput type="number" formControlName="Root_Zone_Variance"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(environmentForm, 'Root_Zone_Variance')">
+                    <span *ngIf="ctrl(environmentForm,'Root_Zone_Variance').hasError('required')">
+                      Root zone variance is required.
+                    </span>
+                    <span *ngIf="ctrl(environmentForm,'Root_Zone_Variance').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+              </div><!-- /fields-grid -->
+
+              <div class="step-actions between">
+                <button mat-stroked-button matStepperPrevious>
+                  <mat-icon>arrow_back</mat-icon> Back
+                </button>
+                <button mat-raised-button color="primary"
+                        (click)="tryNext(environmentForm)">
+                  Next <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                </button>
+              </div>
+
+            </form>
+          </mat-step>
+
+
+          <!-- ───────────────────────────────────────────────────────────────
+               STEP 3 — Health & Visuals
+          ─────────────────────────────────────────────────────────────────── -->
+          <mat-step [stepControl]="healthForm" label="Health & Visuals">
+            <form [formGroup]="healthForm" class="step-form">
+
+              <div class="step-header">
+                <mat-icon>visibility</mat-icon>
+                <h2>Health &amp; Visual Indicators</h2>
+              </div>
+
+              <div class="fields-grid cols-2">
+
+                <!-- Leaf_Color — dropdown -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Leaf Color</mat-label>
+                  <mat-select formControlName="Leaf_Color">
+                    <mat-option *ngFor="let c of leafColorOptions" [value]="c">
+                      {{ c }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="isInvalid(healthForm, 'Leaf_Color')">
+                    Please select a leaf color.
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Fronds_Count -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Fronds Count</mat-label>
+                  <input matInput type="number" formControlName="Fronds_Count"
+                         min="0" placeholder="e.g. 12">
+                  <mat-error *ngIf="isInvalid(healthForm, 'Fronds_Count')">
+                    <span *ngIf="ctrl(healthForm,'Fronds_Count').hasError('required')">
+                      Fronds count is required.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'Fronds_Count').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- FrondHealthRatio — 0-100% -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Frond Health Ratio (0–100%)</mat-label>
+                  <input matInput type="number" formControlName="FrondHealthRatio"
+                         min="0" max="100" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(healthForm, 'FrondHealthRatio')">
+                    <span *ngIf="ctrl(healthForm,'FrondHealthRatio').hasError('required')">
+                      Frond health ratio is required.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'FrondHealthRatio').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'FrondHealthRatio').hasError('max')">
+                      Cannot exceed 100%.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Canopy_Temp_Delta -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Canopy Temp Delta (°C)</mat-label>
+                  <input matInput type="number" formControlName="Canopy_Temp_Delta"
+                         min="0" step="0.01" placeholder="0.00">
+                  <mat-error *ngIf="isInvalid(healthForm, 'Canopy_Temp_Delta')">
+                    <span *ngIf="ctrl(healthForm,'Canopy_Temp_Delta').hasError('required')">
+                      Canopy temp delta is required.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'Canopy_Temp_Delta').hasError('min')">
+                      Value cannot be negative.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- UrgencyLevel — integer 1-5 -->
+                <mat-form-field appearance="outline">
+                  <mat-label>Urgency Level (1–5)</mat-label>
+                  <input matInput type="number" formControlName="UrgencyLevel"
+                         min="1" max="5" placeholder="1 – 5">
+                  <mat-hint>1 = Low · 5 = Critical</mat-hint>
+                  <mat-error *ngIf="isInvalid(healthForm, 'UrgencyLevel')">
+                    <span *ngIf="ctrl(healthForm,'UrgencyLevel').hasError('required')">
+                      Urgency level is required.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'UrgencyLevel').hasError('min')">
+                      Minimum urgency level is 1.
+                    </span>
+                    <span *ngIf="ctrl(healthForm,'UrgencyLevel').hasError('max')">
+                      Maximum urgency level is 5.
+                    </span>
+                  </mat-error>
+                </mat-form-field>
+
+              </div><!-- /fields-grid -->
+
+              <div class="step-actions between">
+                <button mat-stroked-button matStepperPrevious>
+                  <mat-icon>arrow_back</mat-icon> Back
+                </button>
+                <!-- Disabled until the ENTIRE 3-step form is valid -->
+                <button mat-raised-button color="primary"
+                        [disabled]="!isEntireFormValid"
+                        (click)="onSubmit()">
+                  <mat-icon>analytics</mat-icon> Analyze Palm
+                </button>
+              </div>
+
+            </form>
+          </mat-step>
+
+        </mat-horizontal-stepper>
+
+      </mat-card-content>
+    </mat-card><!-- /stepper-card -->
+
+  </main>
+</div>
